@@ -1,17 +1,11 @@
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import { Header } from "./Header";
 import { Sidebar } from "./Sidebar";
 import { useSidebar } from "./useSidebar";
 import "./AppLayout.css";
 
-const TITULOS: Record<string, string> = {
-  "/": "Home",
-  "/estudos/base-conhecimento": "Base de conhecimento",
-};
-
 export function AppLayout() {
   const sidebar = useSidebar();
-  const { pathname } = useLocation();
 
   return (
     <div className="app">
@@ -26,7 +20,7 @@ export function AppLayout() {
           expanded={sidebar.expanded}
           isMobile={sidebar.isMobile}
           onToggle={sidebar.toggle}
-          title={TITULOS[pathname] ?? ""}
+          title="Meu Planejamento"
         />
         <main className="app__content">
           <Outlet />

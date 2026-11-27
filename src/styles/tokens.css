@@ -36,6 +36,9 @@
   --color-sidebar-hover: var(--color-black-700);
   --color-sidebar-text: #C9D1E0;
   --color-sidebar-text-active: var(--color-white);
+  --color-header-bg: var(--color-black-900);
+  --color-header-text: var(--color-white);
+  --color-header-border: var(--color-black-700);
   --color-focus: var(--color-blue-500);
   --color-danger: #DC2626;
   --color-success: #15803D;

@@ -57,8 +57,7 @@ export function BaseConhecimento() {
   return (
     <div className="page">
       <div className="page__intro">
-        <h2 className="page__title">O que você quer cadastrar?</h2>
-        <p className="page__subtitle">Comece pela área, depois a subárea, e registre o conhecimento.</p>
+        <h2 className="page__title">Minha Base de Conhecimento</h2>
       </div>
 
       <div className="action-grid">
