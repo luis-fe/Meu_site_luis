@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ChevronRight, ChevronsDownUp, ChevronsUpDown, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { Check, ChevronRight, ChevronsDownUp, ChevronsUpDown, Copy, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { fmtCodigo, type Area, type BaseConhecimento, type SubArea } from "../../services/api";
 import "./ArvoreConhecimento.css";
 
@@ -13,6 +13,30 @@ interface Props {
 }
 
 const KEY = "arvore-abertos";
+
+function BlocoScript({ script }: { script: string }) {
+  const [copiado, setCopiado] = useState(false);
+  const copiar = async () => {
+    try {
+      await navigator.clipboard.writeText(script);
+      setCopiado(true);
+      window.setTimeout(() => setCopiado(false), 1500);
+    } catch {
+      /* sem permissão de área de transferência */
+    }
+  };
+  return (
+    <div className="tscript">
+      <div className="tscript__bar">
+        <span>Script exemplo</span>
+        <button type="button" className="tscript__copy" onClick={copiar} aria-label="Copiar script">
+          {copiado ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />} {copiado ? "Copiado" : "Copiar"}
+        </button>
+      </div>
+      <pre className="tscript__code"><code>{script}</code></pre>
+    </div>
+  );
+}
 const norm = (s: string | null | undefined) =>
   (s ?? "").toLocaleLowerCase("pt-BR").normalize("NFD").replace(/\p{Diacritic}/gu, "");
 
@@ -62,7 +86,7 @@ export function ArvoreConhecimento({ areas, subAreas, itens, onAdicionar, onEdit
             const codigoSub = `${fmtCodigo(a.codigo)}.${fmtCodigo(s.codigo)}`;
             const subBate = areaBate || norm(`${codigoSub} ${s.sub_area} ${s.descricao}`).includes(q);
             const todos = (porSub.get(s.id) ?? []).sort((x, y) => x.codigo.localeCompare(y.codigo));
-            const conhecimentos = subBate ? todos : todos.filter((i) => norm(`${i.codigo} ${i.conhecimento} ${i.descricao}`).includes(q));
+            const conhecimentos = subBate ? todos : todos.filter((i) => norm(`${i.codigo} ${i.conhecimento} ${i.objetivo} ${i.descricao} ${i.script}`).includes(q));
             return { sub: s, codigoSub, conhecimentos, total: todos.length, visivel: subBate || conhecimentos.length > 0 };
           })
           .filter((x) => x.visivel);
@@ -157,7 +181,20 @@ export function ArvoreConhecimento({ areas, subAreas, itens, onAdicionar, onEdit
                                       </button>
                                       {kOpen && (
                                         <div className="tnode__detail">
-                                          {i.descricao ? <p className="tnode__desc">{i.descricao}</p> : <p className="tnode__desc tnode__desc--vazia">Sem descrição.</p>}
+                                          {i.objetivo && (
+                                            <div className="tblock">
+                                              <span className="tblock__label">Objetivo</span>
+                                              <p className="tnode__desc">{i.objetivo}</p>
+                                            </div>
+                                          )}
+                                          {i.descricao && (
+                                            <div className="tblock">
+                                              <span className="tblock__label">Descrição</span>
+                                              <p className="tnode__desc">{i.descricao}</p>
+                                            </div>
+                                          )}
+                                          {i.script && <BlocoScript script={i.script} />}
+                                          {!i.objetivo && !i.descricao && !i.script && <p className="tnode__desc tnode__desc--vazia">Sem conteúdo ainda.</p>}
                                           <div className="tnode__actions">
                                             <button type="button" className="tnode__action" onClick={() => onEditar(i)}>
                                               <Pencil size={15} aria-hidden="true" /> Editar

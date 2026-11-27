@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { Field } from "../../../components/ui/Field";
-import { api, type BaseConhecimento } from "../../../services/api";
+import { api, type BaseConhecimento, type ConteudoConhecimento } from "../../../services/api";
+import { CamposConteudo, limpar } from "./CamposConteudo";
 import { FormActions, FormError } from "./FormActions";
 import "./forms.css";
 
@@ -13,18 +13,23 @@ interface Props {
 }
 
 export function EditarConhecimentoForm({ item, areaNome, subNome, onDone, onCancel }: Props) {
-  const [conhecimento, setConhecimento] = useState(item.conhecimento);
-  const [descricao, setDescricao] = useState(item.descricao ?? "");
+  const [conteudo, setConteudo] = useState<ConteudoConhecimento>({
+    conhecimento: item.conhecimento,
+    objetivo: item.objetivo ?? "",
+    descricao: item.descricao ?? "",
+    script: item.script ?? "",
+  });
   const [saving, setSaving] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
-  const mudou = conhecimento.trim() !== item.conhecimento || (descricao.trim() || null) !== (item.descricao ?? null);
+  const novo = limpar(conteudo);
+  const mudou = (["conhecimento", "objetivo", "descricao", "script"] as const).some((k) => (novo[k] ?? null) !== (item[k] ?? null));
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     setSaving(true);
     setErro(null);
     try {
-      const atualizado = await api.atualizarBase(item.id, { conhecimento: conhecimento.trim(), descricao: descricao.trim() || null });
+      const atualizado = await api.atualizarBase(item.id, novo);
       onDone(atualizado.codigo);
     } catch (err) {
       setErro((err as Error).message);
@@ -43,14 +48,9 @@ export function EditarConhecimentoForm({ item, areaNome, subNome, onDone, onCanc
         <div><dt>Área</dt><dd>{areaNome}</dd></div>
         <div><dt>Subárea</dt><dd>{subNome}</dd></div>
       </dl>
-      <Field label="Conhecimento" required>
-        <input className="input" value={conhecimento} onChange={(e) => setConhecimento(e.target.value)} maxLength={300} autoFocus />
-      </Field>
-      <Field label="Descrição">
-        <textarea className="input" rows={8} value={descricao} onChange={(e) => setDescricao(e.target.value)} />
-      </Field>
+      <CamposConteudo valor={conteudo} onChange={setConteudo} autoFocus />
       <FormError message={erro} />
-      <FormActions onCancel={onCancel} saving={saving} disabled={!conhecimento.trim() || !mudou} label="Salvar alterações" />
+      <FormActions onCancel={onCancel} saving={saving} disabled={!conteudo.conhecimento.trim() || !mudou} label="Salvar alterações" />
     </form>
   );
 }

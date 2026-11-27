@@ -40,8 +40,12 @@ export interface BaseConhecimento {
   area: number;
   sub_area: number;
   conhecimento: string;
+  objetivo: string | null;
   descricao: string | null;
+  script: string | null;
 }
+
+export type ConteudoConhecimento = Pick<BaseConhecimento, "conhecimento" | "objetivo" | "descricao" | "script">;
 
 /** 3 -> "03" (mínimo 2 dígitos) */
 export const fmtCodigo = (n: number) => String(n).padStart(2, "0");
@@ -61,9 +65,9 @@ export const api = {
     if (filtro.sub_area) p.set("sub_area", String(filtro.sub_area));
     return request<BaseConhecimento[]>(`/base-conhecimento?${p}`);
   },
-  criarBase: (d: { area: number; sub_area: number; conhecimento: string; descricao?: string | null }) =>
+  criarBase: (d: { area: number; sub_area: number } & ConteudoConhecimento) =>
     request<BaseConhecimento>("/base-conhecimento", { method: "POST", body: JSON.stringify(d) }),
-  atualizarBase: (id: number, d: { conhecimento: string; descricao: string | null }) =>
+  atualizarBase: (id: number, d: ConteudoConhecimento) =>
     request<BaseConhecimento>(`/base-conhecimento/${id}`, { method: "PATCH", body: JSON.stringify(d) }),
   excluirBase: (id: number) => request<void>(`/base-conhecimento/${id}`, { method: "DELETE" }),
 };

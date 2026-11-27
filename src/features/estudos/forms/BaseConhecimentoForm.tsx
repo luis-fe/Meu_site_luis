@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Field } from "../../../components/ui/Field";
-import { api, fmtCodigo } from "../../../services/api";
+import { api, fmtCodigo, type ConteudoConhecimento } from "../../../services/api";
+import { CamposConteudo, limpar } from "./CamposConteudo";
 import { FormActions, FormError } from "./FormActions";
 import { useAreas, useSubAreas } from "./useAreas";
 import "./forms.css";
@@ -17,8 +18,7 @@ export function BaseConhecimentoForm({ onDone, onCancel, areaInicial, subAreaIni
   const [area, setArea] = useState(areaInicial ? String(areaInicial) : "");
   const subAreas = useSubAreas(area ? Number(area) : null);
   const [subArea, setSubArea] = useState(subAreaInicial ? String(subAreaInicial) : "");
-  const [conhecimento, setConhecimento] = useState("");
-  const [descricao, setDescricao] = useState("");
+  const [conteudo, setConteudo] = useState<ConteudoConhecimento>({ conhecimento: "", objetivo: "", descricao: "", script: "" });
   const [proximaSeq, setProximaSeq] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
@@ -51,8 +51,7 @@ export function BaseConhecimentoForm({ onDone, onCancel, areaInicial, subAreaIni
       const novo = await api.criarBase({
         area: Number(area),
         sub_area: Number(subArea),
-        conhecimento: conhecimento.trim(),
-        descricao: descricao.trim() || null,
+        ...limpar(conteudo),
       });
       onDone(novo.codigo);
     } catch (err) {
@@ -84,14 +83,9 @@ export function BaseConhecimentoForm({ onDone, onCancel, areaInicial, subAreaIni
           {subAreas.map((s) => <option key={s.id} value={s.id}>{fmtCodigo(s.codigo)} · {s.sub_area}</option>)}
         </select>
       </Field>
-      <Field label="Conhecimento" required>
-        <input className="input" autoFocus={!!subAreaInicial} value={conhecimento} onChange={(e) => setConhecimento(e.target.value)} maxLength={300} placeholder="Ex.: Protocolo OAuth 2.0" />
-      </Field>
-      <Field label="Descrição" hint="Aparece ao clicar no conhecimento na lista.">
-        <textarea className="input" rows={6} value={descricao} onChange={(e) => setDescricao(e.target.value)} placeholder="Explique o conceito com suas palavras." />
-      </Field>
+      <CamposConteudo valor={conteudo} onChange={setConteudo} autoFocus={!!subAreaInicial} />
       <FormError message={erro ?? erroAreas} />
-      <FormActions onCancel={onCancel} saving={saving} disabled={!area || !subArea || !conhecimento.trim()} label="Salvar conhecimento" />
+      <FormActions onCancel={onCancel} saving={saving} disabled={!area || !subArea || !conteudo.conhecimento.trim()} label="Salvar conhecimento" />
     </form>
   );
 }

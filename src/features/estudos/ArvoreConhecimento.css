@@ -83,9 +83,25 @@
 .tnode--item .tnode__row { min-height: 40px; font-size: var(--text-sm); }
 .tnode--item.is-open > .tnode__row { background: var(--color-primary-soft); }
 .tnode__detail { margin: var(--space-1) 0 var(--space-2) var(--space-8); padding: var(--space-3) var(--space-4); border-left: 3px solid var(--color-primary); border-radius: var(--radius-sm); background: var(--color-gray-50); }
+.tnode__detail { display: flex; flex-direction: column; gap: var(--space-3); }
+.tblock { display: flex; flex-direction: column; gap: 2px; }
+.tblock__label { font-size: var(--text-xs); font-weight: var(--weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-primary); }
+.tscript { border-radius: var(--radius-md); overflow: hidden; background: var(--color-black-900); }
+.tscript__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  padding: var(--space-2) var(--space-3); border-bottom: var(--border-width) solid var(--color-black-700);
+  color: var(--color-sidebar-text); font-size: var(--text-xs); font-weight: var(--weight-semibold); text-transform: uppercase; letter-spacing: 0.04em;
+}
+.tscript__copy {
+  display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-2);
+  border: var(--border-width) solid var(--color-black-700); border-radius: var(--radius-sm);
+  background: transparent; color: var(--color-white); font-size: var(--text-xs); text-transform: none; letter-spacing: 0; cursor: pointer;
+}
+.tscript__copy:hover { border-color: var(--color-primary); }
+.tscript__code { margin: 0; padding: var(--space-3) var(--space-4); overflow-x: auto; color: #E2E8F0; font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.6; tab-size: 2; }
 .tnode__desc { white-space: pre-wrap; font-size: var(--text-sm); line-height: var(--leading-normal); }
 .tnode__desc--vazia { color: var(--color-text-muted); font-style: italic; }
-.tnode__actions { display: flex; gap: var(--space-2); margin-top: var(--space-3); }
+.tnode__actions { display: flex; gap: var(--space-2); }
 .tnode__action {
   display: inline-flex; align-items: center; gap: var(--space-1); height: 34px; padding: 0 var(--space-3);
   border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface);
