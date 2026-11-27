@@ -1,4 +1,5 @@
 import { Field } from "../../../components/ui/Field";
+import { MarkdownEditor } from "../../../components/ui/MarkdownEditor";
 import type { ConteudoConhecimento } from "../../../services/api";
 
 interface Props {
@@ -15,12 +16,21 @@ export function CamposConteudo({ valor, onChange, autoFocus }: Props) {
       <Field label="Conhecimento" required>
         <input className="input" autoFocus={autoFocus} value={valor.conhecimento} onChange={set("conhecimento")} maxLength={300} placeholder="Ex.: Consulta (SELECT)" />
       </Field>
-      <Field label="Objetivo" hint="Para que serve, em uma ou duas frases.">
-        <textarea className="input" rows={2} value={valor.objetivo ?? ""} onChange={set("objetivo")} placeholder="Ex.: Ler dados de uma ou mais tabelas sem alterá-las." />
-      </Field>
-      <Field label="Descrição">
-        <textarea className="input" rows={5} value={valor.descricao ?? ""} onChange={set("descricao")} placeholder="Explique o conceito, regras e pegadinhas de prova." />
-      </Field>
+      <MarkdownEditor
+        label="Objetivo"
+        rows={2}
+        value={valor.objetivo ?? ""}
+        onChange={(v) => onChange({ ...valor, objetivo: v })}
+        placeholder="Ex.: Ler dados de uma ou mais tabelas sem alterá-las."
+      />
+      <MarkdownEditor
+        label="Descrição"
+        rows={8}
+        value={valor.descricao ?? ""}
+        onChange={(v) => onChange({ ...valor, descricao: v })}
+        placeholder={"### Como funciona\nUse **negrito** para destacar.\n\n---\n\n> Pegadinha de prova: ..."}
+        hint="Use os botões para negrito, títulos, listas, destaque e linha divisória."
+      />
       <Field label="Script exemplo" hint="Código, comando ou consulta de exemplo.">
         <textarea className="input input--code" rows={8} value={valor.script ?? ""} onChange={set("script")} spellCheck={false} placeholder={"SELECT nome\nFROM servidor\nWHERE ativo = true;"} />
       </Field>

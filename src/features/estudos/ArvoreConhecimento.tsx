@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Check, ChevronRight, ChevronsDownUp, ChevronsUpDown, Copy, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { fmtCodigo, type Area, type BaseConhecimento, type SubArea } from "../../services/api";
+import { Markdown } from "../../components/ui/Markdown";
 import "./ArvoreConhecimento.css";
 
 interface Props {
@@ -184,13 +185,13 @@ export function ArvoreConhecimento({ areas, subAreas, itens, onAdicionar, onEdit
                                           {i.objetivo && (
                                             <div className="tblock">
                                               <span className="tblock__label">Objetivo</span>
-                                              <p className="tnode__desc">{i.objetivo}</p>
+                                              <Markdown>{i.objetivo}</Markdown>
                                             </div>
                                           )}
                                           {i.descricao && (
                                             <div className="tblock">
                                               <span className="tblock__label">Descrição</span>
-                                              <p className="tnode__desc">{i.descricao}</p>
+                                              <Markdown>{i.descricao}</Markdown>
                                             </div>
                                           )}
                                           {i.script && <BlocoScript script={i.script} />}
