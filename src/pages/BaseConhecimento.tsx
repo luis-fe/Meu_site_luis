@@ -11,9 +11,9 @@ import "./pages.css";
 type Acao = "area" | "subarea" | "base" | null;
 
 const ACOES = [
-  { id: "area" as const, label: "Área", desc: "Um grande tema de estudo", icon: FolderPlus },
-  { id: "subarea" as const, label: "SubÁrea", desc: "Um assunto dentro de uma área", icon: Layers },
-  { id: "base" as const, label: "Base Conhecimento", desc: "Código e anotação", icon: BookPlus },
+  { id: "area" as const, label: "Área", icon: FolderPlus },
+  { id: "subarea" as const, label: "SubÁrea", icon: Layers },
+  { id: "base" as const, label: "Base Conhecimento", icon: BookPlus },
 ];
 
 const MODAL: Record<Exclude<Acao, null>, { title: string; description: string }> = {
@@ -62,11 +62,10 @@ export function BaseConhecimento() {
       </div>
 
       <div className="action-grid">
-        {ACOES.map(({ id, label, desc, icon: Icon }) => (
+        {ACOES.map(({ id, label, icon: Icon }) => (
           <button key={id} type="button" className="action-btn" onClick={() => setAcao(id)}>
             <span className="action-btn__icon"><Icon size={22} aria-hidden="true" /></span>
             <span className="action-btn__label"><Plus size={16} aria-hidden="true" /> {label}</span>
-            <span className="action-btn__desc">{desc}</span>
           </button>
         ))}
       </div>
