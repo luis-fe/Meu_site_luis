@@ -1,0 +1,10 @@
+.toast-region { position: fixed; right: var(--space-4); bottom: var(--space-4); z-index: var(--z-toast); }
+.toast {
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-md);
+  background: var(--color-black-900); color: var(--color-white);
+  font-size: var(--text-sm); box-shadow: var(--shadow-lg);
+  animation: toast-in var(--duration-base) var(--ease-standard);
+}
+.toast svg { color: #4ADE80; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }

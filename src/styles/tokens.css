@@ -1,0 +1,101 @@
+/* ==========================================================
+   Design tokens — tema Azul · Preto · Branco
+   Use sempre os tokens; nunca valores hex soltos nos componentes.
+   ========================================================== */
+:root {
+  /* Marca */
+  --color-blue-50:  #EFF4FF;
+  --color-blue-100: #DBE6FE;
+  --color-blue-500: #2563EB;
+  --color-blue-600: #1D4ED8; /* primária */
+  --color-blue-700: #1E40AF;
+  --color-black-900: #0B0F19; /* preto da marca (sidebar) */
+  --color-black-800: #141A29;
+  --color-black-700: #1F2738;
+  --color-white: #FFFFFF;
+
+  /* Neutros */
+  --color-gray-50:  #F7F8FA;
+  --color-gray-100: #EEF0F4;
+  --color-gray-200: #DDE1E8;
+  --color-gray-400: #9AA3B2;
+  --color-gray-600: #4B5565;
+  --color-gray-900: #111827;
+
+  /* Semânticos */
+  --color-bg: var(--color-gray-50);
+  --color-surface: var(--color-white);
+  --color-text: var(--color-gray-900);
+  --color-text-muted: var(--color-gray-600);
+  --color-border: var(--color-gray-200);
+  --color-primary: var(--color-blue-600);
+  --color-primary-hover: var(--color-blue-700);
+  --color-primary-soft: var(--color-blue-50);
+  --color-on-primary: var(--color-white);
+  --color-sidebar-bg: var(--color-black-900);
+  --color-sidebar-hover: var(--color-black-700);
+  --color-sidebar-text: #C9D1E0;
+  --color-sidebar-text-active: var(--color-white);
+  --color-focus: var(--color-blue-500);
+  --color-danger: #DC2626;
+  --color-success: #15803D;
+
+  /* Tipografia */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+
+  /* Espaçamento (escala 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Bordas */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --border-width: 1px;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 2px rgb(11 15 25 / 0.06);
+  --shadow-md: 0 4px 12px rgb(11 15 25 / 0.08);
+  --shadow-lg: 0 16px 40px rgb(11 15 25 / 0.18);
+
+  /* Movimento */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout */
+  --header-height: 64px;
+  --sidebar-width: 248px;
+  --sidebar-width-collapsed: 72px;
+  --z-header: 20;
+  --z-sidebar: 30;
+  --z-overlay: 25;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}
