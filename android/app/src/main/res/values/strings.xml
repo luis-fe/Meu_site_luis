@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Luis Estudos</string>
+    <string name="title_activity_main">Luis Estudos</string>
+    <string name="package_name">br.luis.estudos</string>
+    <string name="custom_url_scheme">br.luis.estudos</string>
+</resources>
