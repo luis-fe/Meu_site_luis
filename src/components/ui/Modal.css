@@ -1,19 +1,36 @@
 .modal {
-  width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px);
+  width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px);
   padding: 0; border: none; border-radius: var(--radius-lg);
   background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-lg);
+  overflow: hidden;
 }
-.modal::backdrop { background: rgb(11 15 25 / 0.55); }
-.modal[open] { animation: modal-in var(--duration-base) var(--ease-standard); }
+.modal[open] { display: flex; flex-direction: column; animation: modal-in var(--duration-base) var(--ease-standard); }
+.modal::backdrop { background: rgb(11 15 25 / 0.6); backdrop-filter: blur(2px); }
 @keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
 
-.modal__content { padding: var(--space-6); }
-.modal__header { display: flex; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
+.modal__header {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  padding: var(--space-5) var(--space-6);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+.modal__icon {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 40px; height: 40px; border-radius: var(--radius-md);
+  background: var(--color-primary); color: var(--color-on-primary);
+}
+.modal__heading { flex: 1; min-width: 0; }
 .modal__title { font-size: var(--text-lg); font-weight: var(--weight-bold); }
-.modal__description { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--color-text-muted); }
+.modal__description { margin-top: 2px; font-size: var(--text-sm); color: var(--color-text-muted); }
 .modal__close {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-  width: 36px; height: 36px; border: none; border-radius: var(--radius-sm);
+  width: 36px; height: 36px; margin: -4px -8px 0 0; border: none; border-radius: var(--radius-sm);
   background: transparent; color: var(--color-text-muted); cursor: pointer;
 }
 .modal__close:hover { background: var(--color-gray-100); color: var(--color-text); }
+
+.modal__body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-5) var(--space-6) 0; }
+
+@media (max-width: 767px) {
+  .modal__header { padding: var(--space-4); }
+  .modal__body { padding: var(--space-4) var(--space-4) 0; }
+}

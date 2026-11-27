@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Field } from "../../../components/ui/Field";
-import { api } from "../../../services/api";
+import { api, fmtCodigo } from "../../../services/api";
 import { FormActions, FormError } from "./FormActions";
 import { useAreas } from "./useAreas";
 import "./forms.css";
@@ -19,7 +19,7 @@ export function SubAreaForm({ onDone, onCancel }: { onDone: (nome: string) => vo
     setErro(null);
     try {
       const nova = await api.criarSubArea({ area: Number(area), sub_area: subArea.trim(), descricao: descricao.trim() || null });
-      onDone(nova.sub_area);
+      onDone(`${fmtCodigo(nova.codigo)} ${nova.sub_area}`);
     } catch (err) {
       setErro((err as Error).message);
     } finally {
@@ -36,7 +36,7 @@ export function SubAreaForm({ onDone, onCancel }: { onDone: (nome: string) => vo
       <Field label="Área" required>
         <select className="input" value={area} onChange={(e) => setArea(e.target.value)} disabled={!areas}>
           <option value="">{areas ? "Selecione a área" : "Carregando…"}</option>
-          {areas?.map((a) => <option key={a.id} value={a.id}>{a.area}</option>)}
+          {areas?.map((a) => <option key={a.id} value={a.id}>{fmtCodigo(a.codigo)} · {a.area}</option>)}
         </select>
       </Field>
       <Field label="Subárea" required>

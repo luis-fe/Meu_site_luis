@@ -32,9 +32,19 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return res.status === 204 ? (undefined as T) : res.json();
 }
 
-export interface Area { id: number; area: string; objetivo: string | null; data_hora_criacao: string }
-export interface SubArea { id: number; sub_area: string; descricao: string | null; area: number }
-export interface BaseConhecimento { id: number; area: number; sub_area: number; codigo: string | null; descricao: string | null }
+export interface Area { id: number; codigo: number; area: string; objetivo: string | null; data_hora_criacao: string }
+export interface SubArea { id: number; codigo: number; sub_area: string; descricao: string | null; area: number }
+export interface BaseConhecimento {
+  id: number;
+  codigo: string; // XX.bb.cc
+  area: number;
+  sub_area: number;
+  conhecimento: string;
+  descricao: string | null;
+}
+
+/** 3 -> "03" (mínimo 2 dígitos) */
+export const fmtCodigo = (n: number) => String(n).padStart(2, "0");
 
 export const api = {
   listarAreas: () => request<Area[]>("/areas-estudo"),
@@ -45,8 +55,12 @@ export const api = {
   criarSubArea: (d: { area: number; sub_area: string; descricao?: string | null }) =>
     request<SubArea>("/sub-areas-estudo", { method: "POST", body: JSON.stringify(d) }),
 
-  listarBase: (q?: string) =>
-    request<BaseConhecimento[]>(`/base-conhecimento${q ? `?q=${encodeURIComponent(q)}` : ""}`),
-  criarBase: (d: { area: number; sub_area: number; codigo?: string | null; descricao?: string | null }) =>
+  listarBase: (filtro: { q?: string; sub_area?: number } = {}) => {
+    const p = new URLSearchParams({ limit: "200" });
+    if (filtro.q) p.set("q", filtro.q);
+    if (filtro.sub_area) p.set("sub_area", String(filtro.sub_area));
+    return request<BaseConhecimento[]>(`/base-conhecimento?${p}`);
+  },
+  criarBase: (d: { area: number; sub_area: number; conhecimento: string; descricao?: string | null }) =>
     request<BaseConhecimento>("/base-conhecimento", { method: "POST", body: JSON.stringify(d) }),
 };

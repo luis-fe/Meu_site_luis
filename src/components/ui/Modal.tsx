@@ -6,12 +6,13 @@ interface ModalProps {
   open: boolean;
   title: string;
   description?: string;
+  icon?: ReactNode;
   onClose: () => void;
   children: ReactNode;
 }
 
 /** Diálogo acessível baseado no <dialog> nativo (foco preso, Esc fecha). */
-export function Modal({ open, title, description, onClose, children }: ModalProps) {
+export function Modal({ open, title, description, icon, onClose, children }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descId = useId();
@@ -32,18 +33,17 @@ export function Modal({ open, title, description, onClose, children }: ModalProp
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
     >
-      <div className="modal__content">
-        <header className="modal__header">
-          <div>
-            <h2 id={titleId} className="modal__title">{title}</h2>
-            {description && <p id={descId} className="modal__description">{description}</p>}
-          </div>
-          <button type="button" className="modal__close" onClick={onClose} aria-label="Fechar">
-            <X size={20} />
-          </button>
-        </header>
-        {children}
-      </div>
+      <header className="modal__header">
+        {icon && <span className="modal__icon" aria-hidden="true">{icon}</span>}
+        <div className="modal__heading">
+          <h2 id={titleId} className="modal__title">{title}</h2>
+          {description && <p id={descId} className="modal__description">{description}</p>}
+        </div>
+        <button type="button" className="modal__close" onClick={onClose} aria-label="Fechar">
+          <X size={20} />
+        </button>
+      </header>
+      <div className="modal__body">{children}</div>
     </dialog>
   );
 }
