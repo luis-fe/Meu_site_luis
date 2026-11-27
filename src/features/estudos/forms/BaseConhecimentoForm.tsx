@@ -5,11 +5,18 @@ import { FormActions, FormError } from "./FormActions";
 import { useAreas, useSubAreas } from "./useAreas";
 import "./forms.css";
 
-export function BaseConhecimentoForm({ onDone, onCancel }: { onDone: (codigo: string) => void; onCancel: () => void }) {
+interface Props {
+  onDone: (codigo: string) => void;
+  onCancel: () => void;
+  areaInicial?: number;
+  subAreaInicial?: number;
+}
+
+export function BaseConhecimentoForm({ onDone, onCancel, areaInicial, subAreaInicial }: Props) {
   const { areas, erro: erroAreas } = useAreas();
-  const [area, setArea] = useState("");
+  const [area, setArea] = useState(areaInicial ? String(areaInicial) : "");
   const subAreas = useSubAreas(area ? Number(area) : null);
-  const [subArea, setSubArea] = useState("");
+  const [subArea, setSubArea] = useState(subAreaInicial ? String(subAreaInicial) : "");
   const [conhecimento, setConhecimento] = useState("");
   const [descricao, setDescricao] = useState("");
   const [proximaSeq, setProximaSeq] = useState<number | null>(null);
@@ -78,7 +85,7 @@ export function BaseConhecimentoForm({ onDone, onCancel }: { onDone: (codigo: st
         </select>
       </Field>
       <Field label="Conhecimento" required>
-        <input className="input" value={conhecimento} onChange={(e) => setConhecimento(e.target.value)} maxLength={300} placeholder="Ex.: Protocolo OAuth 2.0" />
+        <input className="input" autoFocus={!!subAreaInicial} value={conhecimento} onChange={(e) => setConhecimento(e.target.value)} maxLength={300} placeholder="Ex.: Protocolo OAuth 2.0" />
       </Field>
       <Field label="Descrição" hint="Aparece ao clicar no conhecimento na lista.">
         <textarea className="input" rows={6} value={descricao} onChange={(e) => setDescricao(e.target.value)} placeholder="Explique o conceito com suas palavras." />
