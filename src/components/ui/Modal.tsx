@@ -7,12 +7,13 @@ interface ModalProps {
   title: string;
   description?: string;
   icon?: ReactNode;
+  tone?: "default" | "danger";
   onClose: () => void;
   children: ReactNode;
 }
 
 /** Diálogo acessível baseado no <dialog> nativo (foco preso, Esc fecha). */
-export function Modal({ open, title, description, icon, onClose, children }: ModalProps) {
+export function Modal({ open, title, description, icon, tone = "default", onClose, children }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descId = useId();
@@ -34,7 +35,7 @@ export function Modal({ open, title, description, icon, onClose, children }: Mod
       onClick={(e) => e.target === ref.current && onClose()}
     >
       <header className="modal__header">
-        {icon && <span className="modal__icon" aria-hidden="true">{icon}</span>}
+        {icon && <span className={`modal__icon ${tone === "danger" ? "modal__icon--danger" : ""}`} aria-hidden="true">{icon}</span>}
         <div className="modal__heading">
           <h2 id={titleId} className="modal__title">{title}</h2>
           {description && <p id={descId} className="modal__description">{description}</p>}

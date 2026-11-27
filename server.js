@@ -9,10 +9,12 @@ const PORT = process.env.PORT || 3000;
 const API_URL = (process.env.API_URL || "").replace(/\/$/, "");
 const API_KEY = process.env.API_KEY || "";
 
-// Só o que o site usa pode passar pelo proxy (nada de PATCH/DELETE pela internet).
+// Só o que o site usa pode passar pelo proxy. Editar/excluir: apenas conhecimentos.
 const PERMITIDOS = [
   { method: "GET", re: /^\/(areas-estudo|sub-areas-estudo|base-conhecimento)(\/\d+)?$/ },
   { method: "POST", re: /^\/(areas-estudo|sub-areas-estudo|base-conhecimento)$/ },
+  { method: "PATCH", re: /^\/base-conhecimento\/\d+$/ },
+  { method: "DELETE", re: /^\/base-conhecimento\/\d+$/ },
 ];
 
 const app = express();
@@ -30,7 +32,7 @@ app.use("/api/v1", express.json({ limit: "200kb" }), async (req, res) => {
     const upstream = await fetch(`${API_URL}/api/v1${req.path}${qs}`, {
       method: req.method,
       headers: { "Content-Type": "application/json", "X-API-Key": API_KEY },
-      body: req.method === "POST" ? JSON.stringify(req.body ?? {}) : undefined,
+      body: ["POST", "PATCH"].includes(req.method) ? JSON.stringify(req.body ?? {}) : undefined,
       signal: AbortSignal.timeout(15000),
     });
     res.status(upstream.status);

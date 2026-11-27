@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
-import { BookPlus, FolderPlus, Layers, Plus } from "lucide-react";
+import { BookPlus, FolderPlus, Layers, Pencil, Plus, Trash2 } from "lucide-react";
+import { Button } from "../components/ui/Button";
 import { Modal } from "../components/ui/Modal";
 import { useToast } from "../components/ui/Toast";
 import { AreaForm } from "../features/estudos/forms/AreaForm";
 import { SubAreaForm } from "../features/estudos/forms/SubAreaForm";
 import { BaseConhecimentoForm } from "../features/estudos/forms/BaseConhecimentoForm";
+import { EditarConhecimentoForm } from "../features/estudos/forms/EditarConhecimentoForm";
 import { ListaConhecimento } from "../features/estudos/ListaConhecimento";
 import { api, fmtCodigo, type Area, type BaseConhecimento as Item, type SubArea } from "../services/api";
+import "../features/estudos/forms/forms.css";
 import "./pages.css";
 
 type Acao = "area" | "subarea" | "base" | null;
@@ -29,7 +32,31 @@ export function BaseConhecimento() {
   const [areas, setAreas] = useState<Record<number, Area>>({});
   const [subs, setSubs] = useState<Record<number, SubArea>>({});
   const [erro, setErro] = useState<string | null>(null);
+  const [editando, setEditando] = useState<Item | null>(null);
+  const [excluindo, setExcluindo] = useState<Item | null>(null);
+  const [excluindoBusy, setExcluindoBusy] = useState(false);
+  const [erroExcluir, setErroExcluir] = useState<string | null>(null);
   const toast = useToast();
+
+  const areaNome = (id: number) => (areas[id] ? `${fmtCodigo(areas[id].codigo)} · ${areas[id].area}` : `Área ${id}`);
+  const subNome = (id: number) => (subs[id] ? `${fmtCodigo(subs[id].codigo)} · ${subs[id].sub_area}` : `Subárea ${id}`);
+
+  async function confirmarExclusao() {
+    if (!excluindo) return;
+    setExcluindoBusy(true);
+    setErroExcluir(null);
+    try {
+      await api.excluirBase(excluindo.id);
+      const codigo = excluindo.codigo;
+      setExcluindo(null);
+      toast.show(`Conhecimento ${codigo} excluído`);
+      carregar();
+    } catch (e) {
+      setErroExcluir((e as Error).message);
+    } finally {
+      setExcluindoBusy(false);
+    }
+  }
 
   const carregar = useCallback(async () => {
     try {
@@ -83,8 +110,10 @@ export function BaseConhecimento() {
         {itens && itens.length > 0 && (
           <ListaConhecimento
             itens={itens}
-            areaNome={(id) => (areas[id] ? `${fmtCodigo(areas[id].codigo)} · ${areas[id].area}` : `Área ${id}`)}
-            subNome={(id) => (subs[id] ? `${fmtCodigo(subs[id].codigo)} · ${subs[id].sub_area}` : `Subárea ${id}`)}
+            areaNome={areaNome}
+            subNome={subNome}
+            onEditar={setEditando}
+            onExcluir={(i) => { setErroExcluir(null); setExcluindo(i); }}
           />
         )}
       </section>
@@ -94,6 +123,36 @@ export function BaseConhecimento() {
           {acao === "area" && <AreaForm onCancel={fechar} onDone={(n) => concluir(`Área “${n}” criada`)} />}
           {acao === "subarea" && <SubAreaForm onCancel={fechar} onDone={(n) => concluir(`Subárea “${n}” criada`)} />}
           {acao === "base" && <BaseConhecimentoForm onCancel={fechar} onDone={(c) => concluir(`Conhecimento ${c} salvo`)} />}
+        </Modal>
+      )}
+      {editando && (
+        <Modal open title="Editar conhecimento" description="Área e subárea definem o código e não mudam." icon={<Pencil size={20} />} onClose={() => setEditando(null)}>
+          <EditarConhecimentoForm
+            item={editando}
+            areaNome={areaNome(editando.area)}
+            subNome={subNome(editando.sub_area)}
+            onCancel={() => setEditando(null)}
+            onDone={(c) => { setEditando(null); toast.show(`Conhecimento ${c} atualizado`); carregar(); }}
+          />
+        </Modal>
+      )}
+
+      {excluindo && (
+        <Modal open title="Excluir conhecimento?" description="Esta ação não pode ser desfeita." icon={<Trash2 size={20} />} tone="danger" onClose={() => setExcluindo(null)}>
+          <div className="confirm">
+            <div className="confirm__item">
+              <span className="kl-code">{excluindo.codigo}</span>
+              <span className="confirm__name">{excluindo.conhecimento}</span>
+            </div>
+            <p className="confirm__text">{areaNome(excluindo.area)} · {subNome(excluindo.sub_area)}</p>
+            {erroExcluir && <p className="form__error" role="alert">{erroExcluir}</p>}
+          </div>
+          <div className="form__actions">
+            <Button type="button" variant="ghost" onClick={() => setExcluindo(null)}>Cancelar</Button>
+            <Button type="button" variant="danger" onClick={confirmarExclusao} disabled={excluindoBusy} autoFocus>
+              {excluindoBusy ? "Excluindo…" : "Excluir"}
+            </Button>
+          </div>
         </Modal>
       )}
     </div>

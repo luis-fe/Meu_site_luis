@@ -63,4 +63,7 @@ export const api = {
   },
   criarBase: (d: { area: number; sub_area: number; conhecimento: string; descricao?: string | null }) =>
     request<BaseConhecimento>("/base-conhecimento", { method: "POST", body: JSON.stringify(d) }),
+  atualizarBase: (id: number, d: { conhecimento: string; descricao: string | null }) =>
+    request<BaseConhecimento>(`/base-conhecimento/${id}`, { method: "PATCH", body: JSON.stringify(d) }),
+  excluirBase: (id: number) => request<void>(`/base-conhecimento/${id}`, { method: "DELETE" }),
 };

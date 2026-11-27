@@ -18,6 +18,7 @@
   width: 40px; height: 40px; border-radius: var(--radius-md);
   background: var(--color-primary); color: var(--color-on-primary);
 }
+.modal__icon--danger { background: #FEE2E2; color: var(--color-danger); }
 .modal__heading { flex: 1; min-width: 0; }
 .modal__title { font-size: var(--text-lg); font-weight: var(--weight-bold); }
 .modal__description { margin-top: 2px; font-size: var(--text-sm); color: var(--color-text-muted); }

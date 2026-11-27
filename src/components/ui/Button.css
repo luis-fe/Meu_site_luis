@@ -22,3 +22,6 @@
 
 .btn--ghost { background: transparent; color: var(--color-text-muted); }
 .btn--ghost:hover:not(:disabled) { background: var(--color-gray-100); color: var(--color-text); }
+
+.btn--danger { background: var(--color-danger); color: var(--color-white); }
+.btn--danger:hover:not(:disabled) { background: #B91C1C; }
