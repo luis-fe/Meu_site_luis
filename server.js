@@ -19,6 +19,9 @@ const PERMITIDOS = [
   { method: "DELETE", re: /^\/sub-areas-estudo\/\d+\/respostas$/ },
   { method: "POST", re: /^\/questoes\/\d+\/responder$/ },
   { method: "GET", re: /^\/questoes\/resumo$/ },
+  { method: "GET", re: /^\/estudos-caso(\/\d+)?$/ },
+  { method: "PATCH", re: /^\/estudos-caso\/\d+\/resposta$/ },
+  { method: "DELETE", re: /^\/estudos-caso\/\d+\/resposta$/ },
   { method: "PATCH", re: /^\/configuracao$/ },
   { method: "DELETE", re: /^\/base-conhecimento\/\d+$/ },
 ];

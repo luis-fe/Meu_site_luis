@@ -71,6 +71,28 @@ export interface ResumoSubArea {
 }
 export interface QuestoesSubArea extends ResumoSubArea { questoes: QuestaoParaResponder[] }
 
+export interface EstudoCasoResumo {
+  id: number;
+  codigo: string;
+  ordem: number;
+  area: number | null;
+  tema: string;
+  titulo: string;
+  revisado: boolean;
+  nota: number;
+  tem_resposta: boolean;
+}
+export interface EstudoCaso extends EstudoCasoResumo {
+  descricao: string;
+  tarefas: string[];
+  extensao: string | null;
+  criterios: { criterio: string; pontos: number }[];
+  resposta: string;
+  criterios_marcados: number[];
+  respondido_em: string | null;
+}
+export type RespostaCaso = Partial<Pick<EstudoCaso, "resposta" | "revisado" | "criterios_marcados">>;
+
 export type Tema = "claro" | "escuro";
 export interface Configuracao { tema: Tema; atualizado_em: string }
 
@@ -80,6 +102,11 @@ export const api = {
     request<QuestaoParaResponder>(`/questoes/${questao}/responder`, { method: "POST", body: JSON.stringify({ resposta }) }),
   refazerQuestoes: (subArea: number) => request<void>(`/sub-areas-estudo/${subArea}/respostas`, { method: "DELETE" }),
   resumoQuestoes: () => request<ResumoSubArea[]>("/questoes/resumo"),
+  listarCasos: () => request<EstudoCasoResumo[]>("/estudos-caso"),
+  obterCaso: (id: number) => request<EstudoCaso>(`/estudos-caso/${id}`),
+  salvarRespostaCaso: (id: number, d: RespostaCaso) =>
+    request<EstudoCaso>(`/estudos-caso/${id}/resposta`, { method: "PATCH", body: JSON.stringify(d) }),
+  recomecarCaso: (id: number) => request<EstudoCaso>(`/estudos-caso/${id}/resposta`, { method: "DELETE" }),
   obterConfiguracao: () => request<Configuracao>("/configuracao"),
   salvarTema: (tema: Tema) => request<Configuracao>("/configuracao", { method: "PATCH", body: JSON.stringify({ tema }) }),
 

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { BookPlus, FolderPlus, Layers, ListChecks, Pencil, Plus, Trash2 } from "lucide-react";
+import { BookPlus, FileText, FolderPlus, Layers, ListChecks, Pencil, Plus, Trash2 } from "lucide-react";
 import { Button } from "../components/ui/Button";
 import { Modal } from "../components/ui/Modal";
 import { useToast } from "../components/ui/Toast";
@@ -9,8 +9,10 @@ import { BaseConhecimentoForm } from "../features/estudos/forms/BaseConhecimento
 import { EditarConhecimentoForm } from "../features/estudos/forms/EditarConhecimentoForm";
 import { ArvoreConhecimento } from "../features/estudos/ArvoreConhecimento";
 import { QuestoesPainel } from "../features/estudos/QuestoesPainel";
+import { EstudosCaso } from "../features/estudos/EstudosCaso";
+import { EstudoCasoPainel } from "../features/estudos/EstudoCasoPainel";
 import "../features/estudos/ListaConhecimento.css";
-import { api, fmtCodigo, type Area, type BaseConhecimento as Item, type ResumoSubArea, type SubArea } from "../services/api";
+import { api, fmtCodigo, type Area, type BaseConhecimento as Item, type EstudoCasoResumo, type ResumoSubArea, type SubArea } from "../services/api";
 import "../features/estudos/forms/forms.css";
 import "./pages.css";
 
@@ -38,6 +40,18 @@ export function BaseConhecimento() {
   const [editando, setEditando] = useState<Item | null>(null);
   const [resumo, setResumo] = useState<Record<number, ResumoSubArea>>({});
   const [questoesDe, setQuestoesDe] = useState<{ sub: SubArea; codigo: string } | null>(null);
+  const [casos, setCasos] = useState<EstudoCasoResumo[] | null>(null);
+  const [erroCasos, setErroCasos] = useState<string | null>(null);
+  const [casoAberto, setCasoAberto] = useState<{ caso: EstudoCasoResumo; n: number } | null>(null);
+  const carregarCasos = useCallback(() => {
+    api
+      .listarCasos()
+      .then((c) => {
+        setCasos(c);
+        setErroCasos(null);
+      })
+      .catch((e: Error) => setErroCasos(e.message));
+  }, []);
   const carregarResumo = useCallback(() => {
     api.resumoQuestoes().then((r) => setResumo(Object.fromEntries(r.map((x) => [x.sub_area, x])))).catch(() => setResumo({}));
   }, []);
@@ -82,7 +96,8 @@ export function BaseConhecimento() {
   useEffect(() => {
     carregar();
     carregarResumo();
-  }, [carregar, carregarResumo]);
+    carregarCasos();
+  }, [carregar, carregarResumo, carregarCasos]);
 
   const fechar = () => { setAcao(null); setPreset(null); };
   const concluir = (msg: string) => {
@@ -105,6 +120,12 @@ export function BaseConhecimento() {
           </button>
         ))}
       </div>
+
+      <EstudosCaso
+        casos={casos}
+        erro={erroCasos}
+        onAbrir={(caso) => setCasoAberto({ caso, n: (casos?.indexOf(caso) ?? 0) + 1 })}
+      />
 
       <section className="kb">
         <div className="kb__head">
@@ -134,6 +155,19 @@ export function BaseConhecimento() {
           {acao === "base" && <BaseConhecimentoForm areaInicial={preset?.area} subAreaInicial={preset?.sub} onCancel={fechar} onDone={(c) => concluir(`Conhecimento ${c} salvo`)} />}
         </Modal>
       )}
+      {casoAberto && (
+        <Modal
+          open
+          size="lg"
+          title={casoAberto.caso.titulo}
+          description={`Caso ${casoAberto.n} · ${casoAberto.caso.tema}`}
+          icon={<FileText size={20} />}
+          onClose={() => setCasoAberto(null)}
+        >
+          <EstudoCasoPainel casoId={casoAberto.caso.id} onMudou={carregarCasos} />
+        </Modal>
+      )}
+
       {questoesDe && (
         <Modal
           open
