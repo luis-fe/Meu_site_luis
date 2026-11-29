@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Check, ChevronRight, ChevronsDownUp, ChevronsUpDown, Copy, ListChecks, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { Check, ChevronRight, ChevronsDownUp, ChevronsUpDown, Copy, ListChecks, Pencil, Plus, Search, Star, Trash2 } from "lucide-react";
 import { fmtCodigo, type Area, type BaseConhecimento, type ResumoSubArea, type SubArea } from "../../services/api";
 import { Markdown } from "../../components/ui/Markdown";
 import "./ArvoreConhecimento.css";
@@ -94,10 +94,14 @@ export function ArvoreConhecimento({ areas, subAreas, itens, resumo, onQuestoes,
           })
           .filter((x) => x.visivel);
         const total = subs.reduce((t, x) => t + x.total, 0);
-        return { area: a, subs, total, visivel: areaBate || subs.length > 0 };
+        // pontos das questões de todas as subáreas da área (não só as visíveis na busca)
+        const pontos = subAreas
+          .filter((s) => s.area === a.id)
+          .reduce((acc, s) => ({ obtidos: acc.obtidos + (resumo[s.id]?.pontos_obtidos ?? 0), possiveis: acc.possiveis + (resumo[s.id]?.pontos_possiveis ?? 0) }), { obtidos: 0, possiveis: 0 });
+        return { area: a, subs, total, pontos, visivel: areaBate || subs.length > 0 };
       })
       .filter((x) => x.visivel);
-  }, [areas, subAreas, itens, busca]);
+  }, [areas, subAreas, itens, busca, resumo]);
 
   const buscando = busca.trim().length > 0;
   const aberto = (k: string) => buscando || abertos.has(k);
@@ -131,7 +135,7 @@ export function ArvoreConhecimento({ areas, subAreas, itens, resumo, onQuestoes,
       {arvore.length === 0 && <p className="tree__empty">{buscando ? "Nada encontrado para essa busca." : "Nenhuma área cadastrada ainda."}</p>}
 
       <ul className="tree__level tree__level--1">
-        {arvore.map(({ area, subs, total }) => {
+        {arvore.map(({ area, subs, total, pontos }) => {
           const ka = `a${area.id}`;
           const aOpen = aberto(ka);
           return (
@@ -140,7 +144,17 @@ export function ArvoreConhecimento({ areas, subAreas, itens, resumo, onQuestoes,
                 <ChevronRight size={18} className="tnode__chev" aria-hidden="true" />
                 <span className="tcode tcode--area">{fmtCodigo(area.codigo)}</span>
                 <span className="tnode__name">{area.area}</span>
-                <span className="tnode__count">{total}</span>
+                {pontos.possiveis > 0 && (
+                  <span
+                    className={`tnode__pts ${pontos.obtidos > 0 ? "is-on" : ""}`}
+                    title={`Pontos nas questões: ${pontos.obtidos} de ${pontos.possiveis}`}
+                    aria-label={`${pontos.obtidos} de ${pontos.possiveis} pontos nas questões`}
+                  >
+                    <Star size={14} aria-hidden="true" />
+                    {pontos.obtidos}/{pontos.possiveis}
+                  </span>
+                )}
+                <span className="tnode__count" title="Conhecimentos registrados">{total}</span>
               </button>
 
               {aOpen && (

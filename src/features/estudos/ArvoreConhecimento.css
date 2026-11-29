@@ -40,6 +40,14 @@
 .tnode.is-open > .tnode__row .tnode__chev,
 .tnode.is-open > .tnode__line .tnode__chev { transform: rotate(90deg); color: var(--color-primary); }
 .tnode__name { flex: 1; min-width: 0; }
+.tnode__pts {
+  display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+  padding: 2px var(--space-2); border-radius: 999px; background: var(--color-gray-100);
+  color: var(--color-text-muted); font-size: var(--text-xs); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums;
+}
+.tnode__pts svg { color: var(--color-gray-400); }
+.tnode__pts.is-on { background: var(--color-warn-soft); color: var(--color-warn-text); }
+.tnode__pts.is-on svg { color: #F59E0B; fill: #F59E0B; }
 .tnode__count {
   flex-shrink: 0; min-width: 24px; padding: 0 var(--space-2); border-radius: 999px; text-align: center;
   background: var(--color-gray-100); color: var(--color-text-muted); font-size: var(--text-xs); font-weight: var(--weight-semibold); line-height: 22px;

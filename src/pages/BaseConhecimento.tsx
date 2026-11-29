@@ -121,12 +121,6 @@ export function BaseConhecimento() {
         ))}
       </div>
 
-      <EstudosCaso
-        casos={casos}
-        erro={erroCasos}
-        onAbrir={(caso) => setCasoAberto({ caso, n: (casos?.indexOf(caso) ?? 0) + 1 })}
-      />
-
       <section className="kb">
         <div className="kb__head">
           <h3 className="kb__title">Estrutura de estudo</h3>
@@ -147,6 +141,12 @@ export function BaseConhecimento() {
           />
         )}
       </section>
+
+      <EstudosCaso
+        casos={casos}
+        erro={erroCasos}
+        onAbrir={(caso) => setCasoAberto({ caso, n: (casos?.indexOf(caso) ?? 0) + 1 })}
+      />
 
       {acao && (
         <Modal open title={MODAL[acao].title} description={MODAL[acao].description} icon={(() => { const I = MODAL[acao].icon; return <I size={20} />; })()} onClose={fechar}>
