@@ -4,6 +4,7 @@
   background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-lg);
   overflow: hidden;
 }
+.modal--lg { width: min(820px, calc(100vw - 32px)); }
 .modal[open] { display: flex; flex-direction: column; animation: modal-in var(--duration-base) var(--ease-standard); }
 .modal::backdrop { background: rgb(11 15 25 / 0.6); backdrop-filter: blur(2px); }
 @keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
@@ -18,7 +19,7 @@
   width: 40px; height: 40px; border-radius: var(--radius-md);
   background: var(--color-primary); color: var(--color-on-primary);
 }
-.modal__icon--danger { background: #FEE2E2; color: var(--color-danger); }
+.modal__icon--danger { background: var(--color-danger-soft); color: var(--color-danger-text); }
 .modal__heading { flex: 1; min-width: 0; }
 .modal__title { font-size: var(--text-lg); font-weight: var(--weight-bold); }
 .modal__description { margin-top: 2px; font-size: var(--text-sm); color: var(--color-text-muted); }

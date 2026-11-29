@@ -13,9 +13,9 @@
 
 .form__error {
   padding: var(--space-3); border-radius: var(--radius-md);
-  background: #FEF2F2; color: var(--color-danger); font-size: var(--text-sm);
+  background: var(--color-danger-soft); color: var(--color-danger-text); font-size: var(--text-sm);
 }
-.form__warn { font-size: var(--text-xs); color: #B45309; }
+.form__warn { font-size: var(--text-xs); color: var(--color-warn-text); }
 .form__empty { padding-bottom: var(--space-5); font-size: var(--text-sm); color: var(--color-text-muted); }
 
 /* Áreas já cadastradas */
@@ -34,7 +34,7 @@
   padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: var(--text-sm);
 }
 .existing__item:nth-child(odd) { background: var(--color-surface); }
-.existing__item.is-match { background: #FEF3C7; }
+.existing__item.is-match { background: var(--color-warn-match); }
 .existing__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .existing__empty { padding: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); }
 

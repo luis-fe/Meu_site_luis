@@ -1,12 +1,14 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AppLayout } from "./components/layout/AppLayout";
 import { ToastProvider } from "./components/ui/Toast";
+import { ThemeProvider } from "./theme/ThemeContext";
 import { Home } from "./pages/Home";
 import { BaseConhecimento } from "./pages/BaseConhecimento";
 
 export default function App() {
   return (
     <ToastProvider>
+      <ThemeProvider>
       <BrowserRouter>
         <Routes>
           <Route element={<AppLayout />}>
@@ -16,6 +18,7 @@ export default function App() {
           </Route>
         </Routes>
       </BrowserRouter>
+      </ThemeProvider>
     </ToastProvider>
   );
 }

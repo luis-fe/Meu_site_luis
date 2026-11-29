@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { Check, ChevronRight, ChevronsDownUp, ChevronsUpDown, Copy, Pencil, Plus, Search, Trash2 } from "lucide-react";
-import { fmtCodigo, type Area, type BaseConhecimento, type SubArea } from "../../services/api";
+import { Check, ChevronRight, ChevronsDownUp, ChevronsUpDown, Copy, ListChecks, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { fmtCodigo, type Area, type BaseConhecimento, type ResumoSubArea, type SubArea } from "../../services/api";
 import { Markdown } from "../../components/ui/Markdown";
 import "./ArvoreConhecimento.css";
 
@@ -8,6 +8,8 @@ interface Props {
   areas: Area[];
   subAreas: SubArea[];
   itens: BaseConhecimento[];
+  resumo: Record<number, ResumoSubArea>;
+  onQuestoes: (subArea: SubArea, codigo: string) => void;
   onAdicionar: (area: number, subArea: number) => void;
   onEditar: (item: BaseConhecimento) => void;
   onExcluir: (item: BaseConhecimento) => void;
@@ -50,7 +52,7 @@ function lerAbertos(): Set<string> {
 }
 
 /** Árvore 01 → 01.01 → 01.01.01. Área e subárea abrem/fecham; o conhecimento abre a descrição. */
-export function ArvoreConhecimento({ areas, subAreas, itens, onAdicionar, onEditar, onExcluir }: Props) {
+export function ArvoreConhecimento({ areas, subAreas, itens, resumo, onQuestoes, onAdicionar, onEditar, onExcluir }: Props) {
   const [abertos, setAbertos] = useState<Set<string>>(lerAbertos);
   const [busca, setBusca] = useState("");
 
@@ -156,6 +158,19 @@ export function ArvoreConhecimento({ areas, subAreas, itens, onAdicionar, onEdit
                             <span className="tnode__name">{sub.sub_area}</span>
                             <span className="tnode__count">{totSub}</span>
                           </button>
+                          {resumo[sub.id] && (
+                            <button
+                              type="button"
+                              className={`tnode__quiz ${resumo[sub.id].respondidas === resumo[sub.id].total ? "is-done" : ""}`}
+                              onClick={() => onQuestoes(sub, codigoSub)}
+                              aria-label={`Questões de ${codigoSub} ${sub.sub_area}: ${resumo[sub.id].respondidas} de ${resumo[sub.id].total} respondidas`}
+                              title="Responder questões"
+                            >
+                              <ListChecks size={15} aria-hidden="true" />
+                              <span className="tnode__quiz-label">Questões</span>
+                              <span className="tnode__quiz-count">{resumo[sub.id].respondidas}/{resumo[sub.id].total}</span>
+                            </button>
+                          )}
                           <button type="button" className="tnode__add" onClick={() => onAdicionar(area.id, sub.id)} aria-label={`Adicionar conhecimento em ${codigoSub} ${sub.sub_area}`} title="Adicionar conhecimento">
                             <Plus size={16} />
                           </button>

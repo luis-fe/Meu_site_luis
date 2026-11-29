@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { BookPlus, FolderPlus, Layers, Pencil, Plus, Trash2 } from "lucide-react";
+import { BookPlus, FolderPlus, Layers, ListChecks, Pencil, Plus, Trash2 } from "lucide-react";
 import { Button } from "../components/ui/Button";
 import { Modal } from "../components/ui/Modal";
 import { useToast } from "../components/ui/Toast";
@@ -8,8 +8,9 @@ import { SubAreaForm } from "../features/estudos/forms/SubAreaForm";
 import { BaseConhecimentoForm } from "../features/estudos/forms/BaseConhecimentoForm";
 import { EditarConhecimentoForm } from "../features/estudos/forms/EditarConhecimentoForm";
 import { ArvoreConhecimento } from "../features/estudos/ArvoreConhecimento";
+import { QuestoesPainel } from "../features/estudos/QuestoesPainel";
 import "../features/estudos/ListaConhecimento.css";
-import { api, fmtCodigo, type Area, type BaseConhecimento as Item, type SubArea } from "../services/api";
+import { api, fmtCodigo, type Area, type BaseConhecimento as Item, type ResumoSubArea, type SubArea } from "../services/api";
 import "../features/estudos/forms/forms.css";
 import "./pages.css";
 
@@ -35,6 +36,11 @@ export function BaseConhecimento() {
   const [subs, setSubs] = useState<Record<number, SubArea>>({});
   const [erro, setErro] = useState<string | null>(null);
   const [editando, setEditando] = useState<Item | null>(null);
+  const [resumo, setResumo] = useState<Record<number, ResumoSubArea>>({});
+  const [questoesDe, setQuestoesDe] = useState<{ sub: SubArea; codigo: string } | null>(null);
+  const carregarResumo = useCallback(() => {
+    api.resumoQuestoes().then((r) => setResumo(Object.fromEntries(r.map((x) => [x.sub_area, x])))).catch(() => setResumo({}));
+  }, []);
   const [excluindo, setExcluindo] = useState<Item | null>(null);
   const [excluindoBusy, setExcluindoBusy] = useState(false);
   const [erroExcluir, setErroExcluir] = useState<string | null>(null);
@@ -75,7 +81,8 @@ export function BaseConhecimento() {
 
   useEffect(() => {
     carregar();
-  }, [carregar]);
+    carregarResumo();
+  }, [carregar, carregarResumo]);
 
   const fechar = () => { setAcao(null); setPreset(null); };
   const concluir = (msg: string) => {
@@ -111,6 +118,8 @@ export function BaseConhecimento() {
             areas={Object.values(areas)}
             subAreas={Object.values(subs)}
             itens={itens}
+            resumo={resumo}
+            onQuestoes={(sub, codigo) => setQuestoesDe({ sub, codigo })}
             onAdicionar={(area, sub) => { setPreset({ area, sub }); setAcao("base"); }}
             onEditar={setEditando}
             onExcluir={(i) => { setErroExcluir(null); setExcluindo(i); }}
@@ -125,6 +134,19 @@ export function BaseConhecimento() {
           {acao === "base" && <BaseConhecimentoForm areaInicial={preset?.area} subAreaInicial={preset?.sub} onCancel={fechar} onDone={(c) => concluir(`Conhecimento ${c} salvo`)} />}
         </Modal>
       )}
+      {questoesDe && (
+        <Modal
+          open
+          size="lg"
+          title={`${questoesDe.codigo} · ${questoesDe.sub.sub_area}`}
+          description="Questões · acerto difícil 3 pts, médio 2, fácil 1; erro 0"
+          icon={<ListChecks size={20} />}
+          onClose={() => setQuestoesDe(null)}
+        >
+          <QuestoesPainel subArea={questoesDe.sub.id} onMudou={carregarResumo} />
+        </Modal>
+      )}
+
       {editando && (
         <Modal open title="Editar conhecimento" description="Área e subárea definem o código e não mudam." icon={<Pencil size={20} />} onClose={() => setEditando(null)}>
           <EditarConhecimentoForm

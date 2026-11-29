@@ -12,6 +12,14 @@
   background: transparent; color: var(--color-header-text); cursor: pointer;
 }
 .header__toggle:hover { background: var(--color-black-700); }
+.header__theme {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 40px; height: 40px; border: var(--border-width) solid var(--color-header-border); border-radius: 999px;
+  background: transparent; color: var(--color-header-text); cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-standard), transform var(--duration-base) var(--ease-standard);
+}
+.header__theme:hover { background: var(--color-black-700); }
+.header__theme:active { transform: rotate(-20deg); }
 .header__title { flex: 1; font-size: var(--text-lg); font-weight: var(--weight-semibold); }
 .header__brand { display: flex; align-items: center; gap: var(--space-2); font-weight: var(--weight-bold); color: var(--color-header-text); }
 .header__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-primary); }

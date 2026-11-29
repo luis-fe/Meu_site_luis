@@ -41,7 +41,17 @@
   --color-header-border: var(--color-black-700);
   --color-focus: var(--color-blue-500);
   --color-danger: #DC2626;
+  --color-danger-text: #DC2626;
+  --color-danger-soft: #FEF2F2;
+  --color-danger-border: #FECACA;
   --color-success: #15803D;
+  --color-success-soft: #ECFDF3;
+  --color-warn-text: #92400E;
+  --color-warn-soft: #FFFBEB;
+  --color-warn-match: #FEF3C7;
+  --color-text-strong: var(--color-black-900);
+  --color-code-bg: var(--color-black-900);
+  color-scheme: light;
 
   /* Tipografia */
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -95,6 +105,59 @@
   --z-overlay: 25;
   --z-modal: 50;
   --z-toast: 60;
+}
+
+/* ==========================================================
+   Tema escuro: ativado por <html data-theme="dark">
+   ========================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* superfícies e textos */
+  --color-bg: #0B0F19;
+  --color-surface: #141A29;
+  --color-text: #E6E9EF;
+  --color-text-muted: #A3ADBF;
+  --color-text-strong: #FFFFFF;
+  --color-border: #2A3347;
+
+  /* escala de cinzas reinterpretada para fundo escuro */
+  --color-gray-50: #1A2133;
+  --color-gray-100: #1F2738;
+  --color-gray-200: #2A3347;
+  --color-gray-400: #6B7589;
+  --color-gray-600: #A3ADBF;
+  --color-gray-900: #E6E9EF;
+
+  /* azul da marca, mais claro para manter contraste */
+  --color-primary: #3B6EF0;
+  --color-primary-hover: #5A86F5;
+  --color-primary-soft: #1B2747;
+  --color-blue-50: #1B2747;
+  --color-blue-100: #23335C;
+  --color-blue-700: #A9C1FF;
+  --color-focus: #6E95F7;
+
+  /* barra lateral e topo um tom abaixo do fundo */
+  --color-sidebar-bg: #070A12;
+  --color-sidebar-hover: #1A2133;
+  --color-header-bg: #070A12;
+  --color-header-border: #1F2738;
+  --color-code-bg: #070A12;
+
+  /* estados */
+  --color-danger-text: #F87171;
+  --color-danger-soft: #3B1518;
+  --color-danger-border: #7F1D1D;
+  --color-success: #4ADE80;
+  --color-success-soft: #12301F;
+  --color-warn-text: #FCD34D;
+  --color-warn-soft: #2E2410;
+  --color-warn-match: #3A2E0B;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.6);
 }
 
 @media (prefers-reduced-motion: reduce) {

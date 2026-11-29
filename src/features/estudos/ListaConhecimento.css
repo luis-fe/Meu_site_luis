@@ -34,7 +34,7 @@
   transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
 }
 .kl-icon-btn:hover { background: var(--color-surface); border-color: var(--color-border); color: var(--color-primary); }
-.kl-icon-btn--danger:hover { color: var(--color-danger); }
+.kl-icon-btn--danger:hover { color: var(--color-danger-text); }
 .kl-table__detail .kl__desc {
   padding: var(--space-4); border-left: 3px solid var(--color-primary); border-radius: var(--radius-sm);
   background: var(--color-surface);
@@ -69,7 +69,7 @@
   background: var(--color-surface); color: var(--color-text); font-weight: var(--weight-semibold); font-size: var(--text-sm); cursor: pointer;
 }
 .kl-card__action:active { background: var(--color-gray-100); }
-.kl-card__action--danger { color: var(--color-danger); border-color: #FECACA; }
+.kl-card__action--danger { color: var(--color-danger-text); border-color: var(--color-danger-border); }
 
 @media (max-width: 767px) {
   .kl-table-wrap { display: none; }

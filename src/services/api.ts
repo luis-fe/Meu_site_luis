@@ -50,7 +50,39 @@ export type ConteudoConhecimento = Pick<BaseConhecimento, "conhecimento" | "obje
 /** 3 -> "03" (mínimo 2 dígitos) */
 export const fmtCodigo = (n: number) => String(n).padStart(2, "0");
 
+export interface QuestaoParaResponder {
+  id: number;
+  descricao_questao: string;
+  alternativas: string[];
+  grau_dificuldade: "facil" | "medio" | "dificil";
+  pontos: number;
+  resposta: number | null;
+  resposta_correta: number | null;
+  acertou: boolean | null;
+  pontos_obtidos: number | null;
+}
+export interface ResumoSubArea {
+  sub_area: number;
+  total: number;
+  respondidas: number;
+  acertos: number;
+  pontos_obtidos: number;
+  pontos_possiveis: number;
+}
+export interface QuestoesSubArea extends ResumoSubArea { questoes: QuestaoParaResponder[] }
+
+export type Tema = "claro" | "escuro";
+export interface Configuracao { tema: Tema; atualizado_em: string }
+
 export const api = {
+  questoesDaSubArea: (subArea: number) => request<QuestoesSubArea>(`/sub-areas-estudo/${subArea}/questoes`),
+  responderQuestao: (questao: number, resposta: number) =>
+    request<QuestaoParaResponder>(`/questoes/${questao}/responder`, { method: "POST", body: JSON.stringify({ resposta }) }),
+  refazerQuestoes: (subArea: number) => request<void>(`/sub-areas-estudo/${subArea}/respostas`, { method: "DELETE" }),
+  resumoQuestoes: () => request<ResumoSubArea[]>("/questoes/resumo"),
+  obterConfiguracao: () => request<Configuracao>("/configuracao"),
+  salvarTema: (tema: Tema) => request<Configuracao>("/configuracao", { method: "PATCH", body: JSON.stringify({ tema }) }),
+
   listarAreas: () => request<Area[]>("/areas-estudo"),
   criarArea: (d: { area: string; objetivo?: string | null }) =>
     request<Area>("/areas-estudo", { method: "POST", body: JSON.stringify(d) }),

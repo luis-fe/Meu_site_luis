@@ -8,12 +8,13 @@ interface ModalProps {
   description?: string;
   icon?: ReactNode;
   tone?: "default" | "danger";
+  size?: "md" | "lg";
   onClose: () => void;
   children: ReactNode;
 }
 
 /** Diálogo acessível baseado no <dialog> nativo (foco preso, Esc fecha). */
-export function Modal({ open, title, description, icon, tone = "default", onClose, children }: ModalProps) {
+export function Modal({ open, title, description, icon, tone = "default", size = "md", onClose, children }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descId = useId();
@@ -28,7 +29,7 @@ export function Modal({ open, title, description, icon, tone = "default", onClos
   return (
     <dialog
       ref={ref}
-      className="modal"
+      className={`modal ${size === "lg" ? "modal--lg" : ""}`}
       aria-labelledby={titleId}
       aria-describedby={description ? descId : undefined}
       onClose={onClose}
