@@ -21,8 +21,8 @@ const ACOES = [
   { id: "base" as const, label: "Base Conhecimento", icon: BookPlus },
 ];
 
-const MODAL: Record<Exclude<Acao, null>, { title: string; description: string; icon: typeof FolderPlus }> = {
-  area: { title: "Nova área", description: "Cada área recebe um número (#) em sequência.", icon: FolderPlus },
+const MODAL: Record<Exclude<Acao, null>, { title: string; description?: string; icon: typeof FolderPlus }> = {
+  area: { title: "Nova área", icon: FolderPlus },
   subarea: { title: "Nova subárea", description: "Vincule um assunto a uma área existente.", icon: Layers },
   base: { title: "Novo conhecimento", description: "O código XX.bb.cc é gerado ao salvar.", icon: BookPlus },
 };

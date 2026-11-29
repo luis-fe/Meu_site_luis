@@ -58,7 +58,6 @@ export function AreaForm({ onDone, onCancel }: { onDone: (nome: string) => void;
         label="Nova área"
         required
         prefix={proximo ? `#${fmtCodigo(proximo)}` : "#…"}
-        hint={duplicada ? undefined : "O código é gerado automaticamente na sequência."}
       >
         <input
           className="input"
@@ -74,7 +73,7 @@ export function AreaForm({ onDone, onCancel }: { onDone: (nome: string) => void;
         <p className="form__warn" role="alert">Já existe a área #{fmtCodigo(duplicada.codigo)} “{duplicada.area}”.</p>
       )}
 
-      <Field label="Objetivo" hint="O que você quer alcançar estudando esta área.">
+      <Field label="Objetivo">
         <textarea className="input" rows={3} value={objetivo} onChange={(e) => setObjetivo(e.target.value)} placeholder="Ex.: Dominar padrões arquiteturais para a prova" />
       </Field>
 
