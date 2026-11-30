@@ -29,5 +29,7 @@
 .md a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 2px; }
 .md table { width: 100%; margin: 0 0 var(--space-3); border-collapse: collapse; font-size: var(--text-xs); display: block; overflow-x: auto; }
 .md th, .md td { padding: var(--space-2) var(--space-3); border: var(--border-width) solid var(--color-border); text-align: left; }
+.md table { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+.md td:first-child, .md th:first-child { white-space: nowrap; }
 .md th { background: var(--color-black-900); color: var(--color-white); font-weight: var(--weight-semibold); }
 .md del { color: var(--color-text-muted); }
