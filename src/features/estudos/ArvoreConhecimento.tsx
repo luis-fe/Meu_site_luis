@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Check, ChevronRight, ChevronsDownUp, ChevronsUpDown, Copy, ListChecks, Pencil, Plus, Search, Star, Trash2 } from "lucide-react";
-import { fmtCodigo, type Area, type BaseConhecimento, type ResumoSubArea, type SubArea } from "../../services/api";
+import { fmtCodigo, PRIORIDADES, type Area, type BaseConhecimento, type ResumoSubArea, type SubArea } from "../../services/api";
 import { Markdown } from "../../components/ui/Markdown";
 import "./ArvoreConhecimento.css";
 
@@ -132,6 +132,12 @@ export function ArvoreConhecimento({ areas, subAreas, itens, resumo, onQuestoes,
         </div>
       </div>
 
+      <ul className="tree__legenda" aria-label="Legenda de prioridade">
+        {Object.values(PRIORIDADES).map((p) => (
+          <li key={p.rotulo}><span aria-hidden="true">{p.icone}</span> {p.rotulo.replace("Prioridade ", "")}</li>
+        ))}
+      </ul>
+
       {arvore.length === 0 && <p className="tree__empty">{buscando ? "Nada encontrado para essa busca." : "Nenhuma área cadastrada ainda."}</p>}
 
       <ul className="tree__level tree__level--1">
@@ -169,6 +175,11 @@ export function ArvoreConhecimento({ areas, subAreas, itens, resumo, onQuestoes,
                           <button type="button" className="tnode__row" aria-expanded={sOpen} onClick={() => alternar(ks)}>
                             <ChevronRight size={16} className="tnode__chev" aria-hidden="true" />
                             <span className="tcode tcode--sub">{codigoSub}</span>
+                            {sub.prioridade && (
+                              <span className="tnode__prio" role="img" aria-label={PRIORIDADES[sub.prioridade].rotulo} title={PRIORIDADES[sub.prioridade].rotulo}>
+                                {PRIORIDADES[sub.prioridade].icone}
+                              </span>
+                            )}
                             <span className="tnode__name">{sub.sub_area}</span>
                             <span className="tnode__count">{totSub}</span>
                           </button>

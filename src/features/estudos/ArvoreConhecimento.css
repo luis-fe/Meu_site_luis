@@ -17,6 +17,12 @@
   font-size: var(--text-sm); font-weight: var(--weight-medium); cursor: pointer;
 }
 .tree__tool:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.tree__legenda {
+  display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: calc(-1 * var(--space-1)) 0 0; padding: 0;
+  list-style: none; font-size: var(--text-xs); color: var(--color-text-muted);
+}
+.tree__legenda li { display: inline-flex; align-items: center; gap: 4px; }
+.tnode__prio { flex-shrink: 0; font-size: 15px; line-height: 1; }
 .tree__empty { padding: var(--space-6); border: var(--border-width) dashed var(--color-border); border-radius: var(--radius-lg); text-align: center; color: var(--color-text-muted); }
 
 /* Níveis */
@@ -70,6 +76,7 @@
 /* Subárea (nível 2) */
 .tnode--sub { margin-top: var(--space-1); }
 .tnode__line { display: flex; align-items: center; gap: var(--space-1); }
+.tnode__line > .tnode__row { flex: 1; min-width: 0; width: auto; }
 .tnode--sub .tnode__row { font-weight: var(--weight-medium); font-size: var(--text-sm); }
 .tnode__quiz {
   display: inline-flex; align-items: center; gap: var(--space-1); flex-shrink: 0; height: 32px; padding: 0 var(--space-2);
@@ -130,6 +137,10 @@
 
 @media (max-width: 767px) {
   .tnode__quiz-label { display: none; }
+  .tnode--sub .tnode__count { display: none; }
+  .tnode--sub .tcode--sub { padding: 2px 6px; }
+  .tnode__quiz { padding: 0 var(--space-2); }
+  .tnode__add { width: 32px; }
   .tree__tools { width: 100%; }
   .tree__tool { flex: 1; justify-content: center; }
   .tree__level--2 { padding: var(--space-1) var(--space-2) var(--space-2) var(--space-5); }

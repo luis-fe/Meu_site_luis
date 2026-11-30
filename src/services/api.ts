@@ -33,7 +33,16 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export interface Area { id: number; codigo: number; area: string; objetivo: string | null; data_hora_criacao: string }
-export interface SubArea { id: number; codigo: number; sub_area: string; descricao: string | null; area: number }
+export type Prioridade = "maxima" | "alta" | "media" | "baixa";
+export interface SubArea { id: number; codigo: number; sub_area: string; descricao: string | null; prioridade: Prioridade | null; area: number }
+
+/** Ícone e rótulo de cada prioridade (mesma legenda do painel do concurso). */
+export const PRIORIDADES: Record<Prioridade, { icone: string; rotulo: string }> = {
+  maxima: { icone: "🔥", rotulo: "Prioridade máxima" },
+  alta: { icone: "🟠", rotulo: "Prioridade alta" },
+  media: { icone: "🟡", rotulo: "Prioridade média" },
+  baixa: { icone: "🟢", rotulo: "Prioridade baixa" },
+};
 export interface BaseConhecimento {
   id: number;
   codigo: string; // XX.bb.cc
