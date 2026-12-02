@@ -9,7 +9,7 @@ interface Props {
 }
 
 function status(c: EstudoCasoResumo) {
-  if (c.revisado) return { texto: `Corrigido: ${c.nota}/100`, cls: c.nota >= 70 ? "is-ok" : c.nota >= 50 ? "is-mid" : "is-bad" };
+  if (c.revisado) return { texto: `Concluído · nota ${c.nota}/100`, cls: c.nota >= 70 ? "is-ok" : c.nota >= 50 ? "is-mid" : "is-bad" };
   if (c.tem_resposta) return { texto: "Rascunho salvo", cls: "is-draft" };
   return { texto: "Não iniciado", cls: "" };
 }
@@ -21,7 +21,7 @@ export function EstudosCaso({ casos, erro, onAbrir }: Props) {
     <section className="ec" aria-labelledby="ec-titulo">
       <div className="kb__head">
         <h3 id="ec-titulo" className="kb__title">Estudo de Caso</h3>
-        {casos && casos.length > 0 && <span className="ec__count">{corrigidos}/{casos.length} corrigidos</span>}
+        {casos && casos.length > 0 && <span className="ec__count">{corrigidos}/{casos.length} concluídos</span>}
       </div>
       {erro && <p className="form__error" role="alert">Não foi possível carregar os estudos de caso: {erro}</p>}
       {!casos && !erro && <p className="kb__empty">Carregando…</p>}
