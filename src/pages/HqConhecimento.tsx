@@ -17,7 +17,7 @@ export function HqConhecimento() {
             <Link to={`/estudos/hq-conhecimento/${hq.slug}`} className="hq-card">
               <img className="hq-card__capa" src={hq.capa} alt="" width={720} height={404} />
               <span className="hq-card__corpo">
-                <span className="hq-card__tema">{hq.tema} · {hq.paginas.length} páginas</span>
+                <span className="hq-card__tema">Sessão {hq.sessao} · {hq.tema}</span>
                 <span className="hq-card__titulo">{hq.titulo}</span>
                 <span className="hq-card__resumo">{hq.resumo}</span>
               </span>

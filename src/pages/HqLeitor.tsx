@@ -26,7 +26,7 @@ export function HqLeitor() {
             <ArrowLeft size={16} aria-hidden="true" /> HQ Conhecimento
           </Link>
           <h2 className="page__title">{hq.titulo}</h2>
-          <p className="page__subtitle">{hq.tema}</p>
+          <p className="page__subtitle">Sessão {hq.sessao} · {hq.tema}</p>
         </div>
         <Button
           type="button"

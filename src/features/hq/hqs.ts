@@ -8,6 +8,8 @@ export interface PaginaHq {
 
 export interface Hq {
   slug: string;
+  /** Número da sessão de estudo, usado para ordenar e rotular. */
+  sessao: number;
   titulo: string;
   tema: string;
   resumo: string;
@@ -20,6 +22,7 @@ export interface Hq {
 export const HQS: Hq[] = [
   {
     slug: "forca-bruta",
+    sessao: 1,
     titulo: "João contra a força bruta",
     tema: "Segurança da informação",
     resumo: "O que é o ataque, como e onde proteger o login e o que o IP revela.",
@@ -72,6 +75,68 @@ export const HQS: Hq[] = [
           "Mas esse IP pode não ser o do atacante. Com VPN ou proxy, o log mostra o IP do intermediário. Numa botnet, são PCs infectados, cada um com seu IP.",
           "Brutus: “Espera, código, alerta… Desisto! Vou virar chaveiro.”",
           "Para fixar. Força bruta é tentativa e erro automatizada de senhas. Para proteger o login: limite de tentativas no código e no servidor, MFA, senhas fortes e monitoramento. Um IP sempre aparece, mas pode ser de VPN, proxy ou botnet. Só bloquear o IP não basta.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "docker-200-acessos",
+    sessao: 2,
+    titulo: "João e os 200 acessos",
+    tema: "Uso do Docker",
+    resumo: "O Site_123 recebe 200 pessoas: como fica com 1 container e com 10?",
+    capa: "/hq/docker-200-acessos/capa.webp",
+    largura: 1800,
+    altura: 2545,
+    paginas: [
+      {
+        src: "/hq/docker-200-acessos/pagina-1.webp",
+        titulo: "João e os 200 acessos",
+        texto: [
+          "João: “200 pessoas vão usar o Site_123 ao mesmo tempo!” Lia: “Ele roda em Docker? Vamos testar!”",
+          "Imagem, o molde: o pacote pronto, montado a partir do Dockerfile, com código e dependências.",
+          "Container, o site rodando: a imagem em execução, isolada. Do mesmo molde saem 1, 10 ou mais.",
+          "João: “Quantos containers eu ligo: 1 ou 10?”",
+          "Três ideias. Não é máquina virtual: containers dividem o kernel do servidor, por isso são leves. Servidor: é a máquina, que empresta CPU e memória a todos os containers. Réplica: outro container igual, criado da mesma imagem.",
+          "Nesta história, o servidor é um só. Muda o número de containers ligados nele.",
+        ],
+      },
+      {
+        src: "/hq/docker-200-acessos/pagina-2.webp",
+        titulo: "Com 1 container",
+        texto: [
+          "As 200 pessoas vão para um único container, que reclama: “Todo mundo comigo? Vou suar!”",
+          "Pode formar fila: no limite de CPU ou memória, os pedidos esperam e o site fica lento.",
+          "Se cair, acabou: é um ponto único de falha. Sem ele, o Site_123 sai do ar.",
+          "Atualizar dá pausa: entre parar a versão antiga e subir a nova, o site pode piscar.",
+          "Mas é simples: barato e fácil de cuidar. Para um site leve, pode ser suficiente.",
+          "Na prática: docker run -d -p 80:3000 site_123. A porta 80 do servidor leva à porta 3000 do container.",
+          "Cuidado com o número: 200 pessoas conectadas não são 200 pedidos no mesmo segundo. O que pesa é quantos pedidos chegam por segundo e quanto cada um custa.",
+        ],
+      },
+      {
+        src: "/hq/docker-200-acessos/pagina-3.webp",
+        titulo: "Com 10 containers",
+        texto: [
+          "Um balanceador reparte os acessos: 200 pessoas ÷ 10 containers = cerca de 20 em cada.",
+          "Um caiu? O site segue: os outros 9 assumem, com cerca de 22 pessoas cada um.",
+          "Atualização sem parar: troque um container por vez.",
+          "João: “Então fica 10 vezes mais rápido!” Lia: “Só se houver CPU, memória e banco para todos.”",
+          "Na prática: docker compose up -d --scale web=10. O balanceador (Nginx ou Traefik) fica com a porta 80. O serviço web não pode ter porta fixa no servidor nem container_name, senão as cópias brigam.",
+        ],
+      },
+      {
+        src: "/hq/docker-200-acessos/pagina-4.webp",
+        titulo: "10 é sempre melhor?",
+        texto: [
+          "Mesma máquina: dez containers no mesmo servidor dividem a mesma CPU e memória.",
+          "Sessão de login: guarde no Redis ou no banco. Senão, mudar de container desloga a pessoa.",
+          "Arquivos enviados: use um volume ou storage comum. Dentro do container, somem com ele.",
+          "Banco de dados: 10 × 20 conexões = 200. O PostgreSQL costuma vir limitado a 100.",
+          "Com 1 container: 200 pessoas nele, site fora do ar se cair, atualização com possível pausa, sistema simples.",
+          "Com 10 containers: cerca de 20 pessoas em cada, 9 seguem se um cair, atualização um por vez, exige balanceador.",
+          "Lia: “Comece com 2 ou 3, faça um teste de carga e aumente se precisar.”",
+          "Para fixar. Container é a imagem do site em execução, isolada e leve. Com 1, é simples e barato, mas tudo depende dele. Com 10, um balanceador reparte os acessos e o site aguenta a queda de um. 10 nem sempre é melhor: depende da máquina, do banco e da carga real.",
         ],
       },
     ],
