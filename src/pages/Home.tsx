@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Download } from "lucide-react";
+import { ArrowRight, BookImage, BookOpen, Download } from "lucide-react";
 import { APK_URL } from "../components/layout/Sidebar";
 import "./pages.css";
 
@@ -18,6 +18,14 @@ export function Home() {
           <span className="nav-card__body">
             <span className="nav-card__title">Base de conhecimento</span>
             <span className="nav-card__text">Crie áreas, subáreas e registre conteúdos.</span>
+          </span>
+          <ArrowRight size={18} className="nav-card__arrow" aria-hidden="true" />
+        </Link>
+        <Link to="/estudos/hq-conhecimento" className="nav-card">
+          <span className="nav-card__icon"><BookImage size={22} aria-hidden="true" /></span>
+          <span className="nav-card__body">
+            <span className="nav-card__title">HQ Conhecimento</span>
+            <span className="nav-card__text">Fixe o conteúdo com histórias em quadrinhos.</span>
           </span>
           <ArrowRight size={18} className="nav-card__arrow" aria-hidden="true" />
         </Link>

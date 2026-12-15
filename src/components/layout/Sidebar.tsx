@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { BookOpen, ChevronDown, Download, GraduationCap, Home, type LucideIcon } from "lucide-react";
+import { BookImage, BookOpen, ChevronDown, Download, GraduationCap, Home, type LucideIcon } from "lucide-react";
 import "./Sidebar.css";
 
 interface SidebarProps {
@@ -12,7 +12,10 @@ interface SidebarProps {
 
 interface Item { to: string; label: string; icon: LucideIcon }
 
-const ESTUDOS: Item[] = [{ to: "/estudos/base-conhecimento", label: "Base de conhecimento", icon: BookOpen }];
+const ESTUDOS: Item[] = [
+  { to: "/estudos/base-conhecimento", label: "Base de conhecimento", icon: BookOpen },
+  { to: "/estudos/hq-conhecimento", label: "HQ Conhecimento", icon: BookImage },
+];
 
 export const APK_URL = "/downloads/meu-site-luis.apk";
 
