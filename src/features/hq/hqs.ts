@@ -148,7 +148,7 @@ export const HQS: Hq[] = [
     sessao: 3,
     titulo: "João, Maria e o SOLID",
     tema: "SOLID com TypeScript",
-    resumo: "Os cinco princípios em diálogos curtos, com código de antes e depois.",
+    resumo: "Uma regra de desconto quebrou o sistema. Maria mostra como o SOLID evita isso.",
     capa: "/hq/solid-typescript/capa.webp",
     largura: 1800,
     altura: 2545,
@@ -157,39 +157,46 @@ export const HQS: Hq[] = [
         src: "/hq/solid-typescript/pagina-1.webp",
         titulo: "João, Maria e o SOLID",
         texto: [
-          "João: “Mudei o desconto e o e-mail parou de funcionar!” Maria: “Tudo amarrado! Vamos de SOLID!”",
-          "Código amarrado: você mexe em um ponto e quebra outro que nem conhecia. Código SOLID: cada peça tem um papel claro e dá para trocar sem medo.",
+          "João: “Nossa, Maria! Pedi para o desenvolvedor deixar o vendedor alterar o desconto até um limite configurável pelo gerente, e agora o sistema não funciona!!!”",
+          "Maria: “É porque não aplicaram o conceito de SOLID!”",
+          "João: “E o que é isso?”",
+          "Maria explica: cinco letras, cinco princípios.",
           "S, Responsabilidade única (Single Responsibility): uma classe, um motivo para mudar.",
           "O, Aberto e fechado (Open/Closed): cresce com código novo, sem remendar o antigo.",
           "L, Substituição de Liskov (Liskov Substitution): a classe filha funciona no lugar da mãe.",
           "I, Segregação de interfaces (Interface Segregation): interfaces pequenas, só com o que se usa.",
           "D, Inversão de dependência (Dependency Inversion): depender do contrato, não da peça concreta.",
-          "Para que serve? Deixar o código orientado a objetos mais fácil de mudar, testar e entender.",
+          "Para que serve? Para uma regra nova, como a do desconto, entrar sem quebrar o resto.",
         ],
       },
       {
         src: "/hq/solid-typescript/pagina-2.webp",
         titulo: "S: Responsabilidade única",
         texto: [
-          "João: “Mexi no e-mail e quebrei o cálculo do pedido!” Maria: “A mesma classe faz três trabalhos. Separe!”",
-          "Cada classe deve ter um só motivo para mudar. Cálculo, banco e e-mail mudam por razões diferentes. Então, cada um na sua classe.",
+          "João: “Por que mexer no desconto quebrou até o recibo?” Maria: “A classe Venda fazia tudo. Uma tarefa por classe!”",
+          "Cada classe deve ter um só motivo para mudar. Mudou a regra do limite? Só a classe LimiteDesconto é alterada. O recibo nem percebe.",
         ],
         codigos: [
-          { titulo: "Antes", fonte: `class Pedido {
-  calcularTotal() { /* ... */ }
-  salvarNoBanco() { /* ... */ }
-  enviarEmail()   { /* ... */ }
+          { titulo: "Antes", fonte: `class Venda {
+  calcularTotal()   { /* ... */ }
+  validarDesconto() { /* ... */ }
+  salvarNoBanco()   { /* ... */ }
+  emitirRecibo()    { /* ... */ }
 }` },
-          { titulo: "Depois", fonte: `class Pedido {
+          { titulo: "Depois", fonte: `class Venda {
   calcularTotal() { /* ... */ }
 }
 
-class PedidoRepositorio {
-  salvar(pedido: Pedido) { /* ... */ }
+class LimiteDesconto {
+  validar(desconto: number) { /* ... */ }
 }
 
-class Notificador {
-  enviarEmail(pedido: Pedido) { /* ... */ }
+class VendaRepositorio {
+  salvar(venda: Venda) { /* ... */ }
+}
+
+class Recibo {
+  emitir(venda: Venda) { /* ... */ }
 }` },
         ],
       },
@@ -197,30 +204,33 @@ class Notificador {
         src: "/hq/solid-typescript/pagina-3.webp",
         titulo: "O: Aberto e fechado",
         texto: [
-          "João: “Toda promoção nova me faz mexer nesse if!” Maria: “Deixe a função pronta e só encaixe descontos.”",
-          "Aberto para extensão, fechado para modificação. Chegou a Black Friday? Crie DescontoBlackFriday. A função aplicar() não muda.",
+          "João: “Ele abriu um if antigo para pôr a regra do vendedor.” Maria: “Regra nova entra como classe nova, sem abrir a antiga.”",
+          "Aberto para extensão, fechado para modificação. Surgiu o supervisor? Crie RegraSupervisor. A função pode() não muda.",
         ],
         codigos: [
-          { titulo: "Antes", fonte: `function desconto(tipo: string, total: number) {
-  if (tipo === "vip") return total * 0.2;
-  if (tipo === "natal") return total * 0.1;
-  // cada promoção nova mexe aqui
-  return 0;
+          { titulo: "Antes", fonte: `function pode(cargo: string, desconto: number) {
+  if (cargo === "gerente") return desconto <= 50;
+  if (cargo === "vendedor") return desconto <= 5;
+  // cada regra nova mexe aqui
+  return false;
 }` },
-          { titulo: "Depois", fonte: `interface Desconto {
-  calcular(total: number): number;
+          { titulo: "Depois", fonte: `interface RegraDesconto {
+  permite(desconto: number): boolean;
 }
 
-class DescontoVip implements Desconto {
-  calcular(total: number) { return total * 0.2; }
+class RegraVendedor implements RegraDesconto {
+  limite = 5; // o gerente configura
+  permite(desconto: number) {
+    return desconto <= this.limite;
+  }
 }
 
-class DescontoNatal implements Desconto {
-  calcular(total: number) { return total * 0.1; }
+class RegraGerente implements RegraDesconto {
+  permite(desconto: number) { return desconto <= 50; }
 }
 
-function aplicar(d: Desconto, total: number) {
-  return total - d.calcular(total);
+function pode(regra: RegraDesconto, desconto: number) {
+  return regra.permite(desconto);
 }` },
         ],
       },
@@ -228,33 +238,33 @@ function aplicar(d: Desconto, total: number) {
         src: "/hq/solid-typescript/pagina-4.webp",
         titulo: "L: Substituição de Liskov",
         texto: [
-          "João: “Ebook é um Produto. Por que o frete deu erro?” Maria: “Porque ele não cumpre o que o Produto promete.”",
+          "João: “O estagiário foi vender e o sistema travou!” Maria: “Ele herda de Vendedor, mas não pode dar desconto.”",
           "A classe filha deve funcionar em qualquer lugar que aceite a mãe. Sinal de alerta: a filha lança erro em um método que herdou.",
         ],
         codigos: [
-          { titulo: "Antes", fonte: `class Produto {
-  calcularFrete(): number { return 20; }
+          { titulo: "Antes", fonte: `class Vendedor {
+  darDesconto(total: number) { return total * 0.95; }
 }
 
-class Ebook extends Produto {
-  calcularFrete(): number {
-    throw new Error("Ebook não tem frete");
+class Estagiario extends Vendedor {
+  darDesconto(total: number): number {
+    throw new Error("Estagiário não dá desconto");
   }
 }` },
-          { titulo: "Depois", fonte: `class Produto {
-  preco = 50;
+          { titulo: "Depois", fonte: `class Funcionario {
+  registrarVenda() { /* ... */ }
 }
 
-class ProdutoFisico extends Produto {
-  calcularFrete() { return 20; }
+class Vendedor extends Funcionario {
+  darDesconto(total: number) { return total * 0.95; }
 }
 
-class Ebook extends Produto {
-  baixar() { /* ... */ }
+class Estagiario extends Funcionario {
+  chamarVendedor() { /* ... */ }
 }
 
-function somar(itens: Produto[]) {
-  return itens.reduce((s, p) => s + p.preco, 0);
+function atender(pessoa: Funcionario) {
+  pessoa.registrarVenda(); // serve para todos
 }` },
         ],
       },
@@ -262,35 +272,35 @@ function somar(itens: Produto[]) {
         src: "/hq/solid-typescript/pagina-5.webp",
         titulo: "I: Segregação de interfaces",
         texto: [
-          "João: “Por que o Cliente tem que cadastrar produto?” Maria: “Não tem! Divida a interface em partes menores.”",
-          "Ninguém deve ser obrigado a depender de métodos que não usa. Em TypeScript, uma classe pode implementar várias interfaces pequenas.",
+          "João: “Por que o Vendedor precisa saber definir limite?” Maria: “Não precisa! Isso é do Gerente. Separe as interfaces.”",
+          "Ninguém deve ser obrigado a depender de métodos que não usa. O Vendedor só dá desconto. O Gerente dá desconto e define o limite.",
         ],
         codigos: [
           { titulo: "Antes", fonte: `interface Usuario {
-  comprar(): void;
-  cadastrarProduto(): void;
+  darDesconto(): void;
+  definirLimite(): void;
 }
 
-class Cliente implements Usuario {
-  comprar() { /* ... */ }
-  cadastrarProduto() {
-    throw new Error("Cliente não cadastra");
+class Vendedor implements Usuario {
+  darDesconto() { /* ... */ }
+  definirLimite() {
+    throw new Error("Só o gerente define");
   }
 }` },
-          { titulo: "Depois", fonte: `interface Comprador {
-  comprar(): void;
+          { titulo: "Depois", fonte: `interface DaDesconto {
+  darDesconto(): void;
 }
-interface Vendedor {
-  cadastrarProduto(): void;
-}
-
-class Cliente implements Comprador {
-  comprar() { /* ... */ }
+interface DefineLimite {
+  definirLimite(): void;
 }
 
-class Lojista implements Comprador, Vendedor {
-  comprar() { /* ... */ }
-  cadastrarProduto() { /* ... */ }
+class Vendedor implements DaDesconto {
+  darDesconto() { /* ... */ }
+}
+
+class Gerente implements DaDesconto, DefineLimite {
+  darDesconto() { /* ... */ }
+  definirLimite() { /* ... */ }
 }` },
         ],
       },
@@ -298,35 +308,35 @@ class Lojista implements Comprador, Vendedor {
         src: "/hq/solid-typescript/pagina-6.webp",
         titulo: "D: Inversão de dependência",
         texto: [
-          "João: “Para testar, preciso ligar o banco inteiro!” Maria: “Dependa do contrato. O banco entra por fora.”",
-          "Dependa de abstrações, não de implementações concretas. Entregar o repositório pelo construtor se chama injeção de dependência.",
+          "João: “E ninguém testou o limite antes de publicar?” Maria: “Era difícil: a regra estava colada no banco. Solte!”",
+          "Dependa de abstrações, não de implementações concretas. Entregar a fonte do limite pelo construtor se chama injeção de dependência.",
         ],
         codigos: [
-          { titulo: "Antes", fonte: `class PedidoServico {
-  private repo = new PostgresRepositorio();
+          { titulo: "Antes", fonte: `class DescontoServico {
+  private fonte = new LimiteNoBanco();
 
-  finalizar(pedido: Pedido) {
-    this.repo.salvar(pedido);
+  permite(desconto: number) {
+    return desconto <= this.fonte.limite();
   }
 }` },
-          { titulo: "Depois", fonte: `interface Repositorio {
-  salvar(pedido: Pedido): void;
+          { titulo: "Depois", fonte: `interface FonteDeLimite {
+  limite(): number;
 }
 
-class PedidoServico {
-  private repo: Repositorio;
+class DescontoServico {
+  private fonte: FonteDeLimite;
 
-  constructor(repo: Repositorio) {
-    this.repo = repo;
+  constructor(fonte: FonteDeLimite) {
+    this.fonte = fonte;
   }
 
-  finalizar(pedido: Pedido) {
-    this.repo.salvar(pedido);
+  permite(desconto: number) {
+    return desconto <= this.fonte.limite();
   }
 }
 
-new PedidoServico(new PostgresRepositorio());
-new PedidoServico(new RepositorioFalso()); // teste` },
+new DescontoServico(new LimiteNoBanco());
+new DescontoServico(new LimiteFixo(10)); // teste` },
         ],
       },
       {
@@ -337,8 +347,8 @@ new PedidoServico(new RepositorioFalso()); // teste` },
           "O: um if cresce a cada novidade. Crie uma classe nova por regra.",
           "L: a filha lança erro no que herdou. Na mãe, só o comum a todas.",
           "I: métodos vazios ou que dão erro. Quebre a interface em menores.",
-          "D: new Banco() dentro da regra. Receba o contrato de fora.",
-          "João: “Então vou usar SOLID em tudo!” Maria: “Com calma! Use onde o código muda muito. Um script pequeno pode ser simples.”",
+          "D: new LimiteNoBanco() na regra. Receba o contrato de fora.",
+          "João: “Agora o gerente muda o limite e nada quebra!” Maria: “Isso! Use SOLID onde o código muda muito. Um script pequeno pode ser simples.”",
           "Desafio, qual letra foi quebrada? 1. A classe Relatorio calcula, imprime e envia por e-mail. 2. Para aceitar Pix, você edita um if enorme já pronto. 3. Pinguim herda voar() de Ave e lança um erro. 4. A classe Login cria new MySQL() dentro dela.",
           "Respostas: 1 é S, 2 é O, 3 é L e 4 é D.",
         ],
