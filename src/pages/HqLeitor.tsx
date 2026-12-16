@@ -59,6 +59,12 @@ export function HqLeitor() {
           <details className="hq__texto">
             <summary>Ler o texto da página {i + 1}</summary>
             {p.texto.map((t) => <p key={t}>{t}</p>)}
+            {p.codigos?.map((c) => (
+              <figure key={c.titulo} className="hq__codigo">
+                <figcaption>{c.titulo}</figcaption>
+                <pre tabIndex={0} aria-label={`Código: ${c.titulo}`}><code>{c.fonte}</code></pre>
+              </figure>
+            ))}
           </details>
         </article>
       ))}

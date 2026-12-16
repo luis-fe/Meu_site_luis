@@ -29,4 +29,7 @@
 .hq__texto { border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
 .hq__texto summary { padding: var(--space-3) var(--space-4); font-size: var(--text-sm); font-weight: var(--weight-semibold); cursor: pointer; }
 .hq__texto p { padding: 0 var(--space-4) var(--space-3); }
+.hq__codigo { margin: 0; padding: 0 var(--space-4) var(--space-4); }
+.hq__codigo figcaption { margin-bottom: var(--space-1); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.hq__codigo pre { margin: 0; padding: var(--space-3) var(--space-4); overflow-x: auto; border-radius: var(--radius-md); background: #1d1733; color: #fff; font-size: 14px; line-height: 1.6; }
 @media (max-width: 767px) { .hq__quadro.is-ampliado img { width: 860px; } }
